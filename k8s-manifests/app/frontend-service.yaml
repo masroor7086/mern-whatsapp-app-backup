@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"frontend-service","namespace":"default"},"spec":{"ports":[{"port":80,"protocol":"TCP","targetPort":80}],"selector":{"app":"frontend"},"type":"NodePort"}}
+  creationTimestamp: "2025-08-06T01:12:32Z"
+  name: frontend-service
+  namespace: default
+  resourceVersion: "27675"
+  uid: 476fb2b8-0840-4e67-97d5-b54b08f1a8c5
+spec:
+  clusterIP: 10.109.19.125
+  clusterIPs:
+  - 10.109.19.125
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30852
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: frontend
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

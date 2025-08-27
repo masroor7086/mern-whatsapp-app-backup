@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"k8s-app":"metrics-server"},"name":"metrics-server","namespace":"kube-system"},"spec":{"ports":[{"name":"https","port":443,"targetPort":"https"}],"selector":{"k8s-app":"metrics-server"}}}
+  creationTimestamp: "2025-08-16T00:51:56Z"
+  labels:
+    k8s-app: metrics-server
+  name: metrics-server
+  namespace: kube-system
+  resourceVersion: "239087"
+  uid: 0d42beb2-9f06-4dfc-8a94-09b6c66669e5
+spec:
+  clusterIP: 10.101.1.236
+  clusterIPs:
+  - 10.101.1.236
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 4443
+  selector:
+    k8s-app: metrics-server
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2025-08-08T22:57:41Z"
+  name: skooner-np
+  namespace: kube-system
+  resourceVersion: "102335"
+  uid: ebddfc93-f1f4-40b5-a3d6-87a5e347562a
+spec:
+  clusterIP: 10.107.145.240
+  clusterIPs:
+  - 10.107.145.240
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 32026
+    port: 80
+    protocol: TCP
+    targetPort: 4654
+  selector:
+    k8s-app: skooner
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

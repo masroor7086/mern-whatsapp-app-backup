@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "26"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"frontend-deployment","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"frontend"}},"template":{"metadata":{"labels":{"app":"frontend"}},"spec":{"containers":[{"env":[{"name":"VITE_BACKEND_URL","value":"/"}],"image":"masroorahmed/whatsapp-frontend:latest","name":"frontend","ports":[{"containerPort":80}]}]}}}}
+  creationTimestamp: "2025-08-06T01:12:32Z"
+  generation: 31
+  name: frontend-deployment
+  namespace: default
+  resourceVersion: "340484"
+  uid: a2535211-f4ef-4d5d-95a9-8ca4afc867ea
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: frontend
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2025-08-18T22:13:22Z"
+      creationTimestamp: null
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - env:
+        - name: VITE_BACKEND_URL
+          value: /
+        - name: BACKEND_SERVICE
+          value: 10.107.233.82
+        image: masroorahmed/whatsapp-frontend:latest
+        imagePullPolicy: Always
+        name: frontend
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2025-08-06T01:12:32Z"
+    lastUpdateTime: "2025-08-18T22:13:25Z"
+    message: ReplicaSet "frontend-deployment-77dc5b45b5" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2025-08-27T21:15:31Z"
+    lastUpdateTime: "2025-08-27T21:15:31Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 31
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1
